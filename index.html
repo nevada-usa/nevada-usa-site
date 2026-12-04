@@ -33,6 +33,14 @@
       .x-facts dd { margin: 0; font: var(--type-body); overflow-wrap: anywhere; }
       .x-facts dd small { display: block; color: var(--text-secondary); font: var(--type-small); margin-top: 2px; }
       @media (max-width: 560px) { .x-facts > div { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+      body { background: transparent; }
+      .x-mountains { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #6f8fb5; }
+      .x-mountains::before { content: ""; position: absolute; inset: -4%; background: url("sierra_nevada_carson_valley_usgs.jpg") center 40% / cover no-repeat; animation: x-breathe 40s ease-in-out infinite alternate; will-change: transform; }
+      .x-mountains::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0) 55%, rgba(0,0,0,.18)); }
+      @keyframes x-breathe { from { transform: scale(1) translate(0,0); } to { transform: scale(1.08) translate(-1.5%, -1%); } }
+      @media (prefers-reduced-motion: reduce) { .x-mountains::before { animation: none; } }
+      main > .section.x-panel, .foot.x-panel { background-color: light-dark(rgba(255,255,255,.86), rgba(22,22,24,.86)) !important; -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2); box-shadow: 0 10px 40px rgba(0,0,0,.18); }
+      main { row-gap: clamp(48px, 9vw, 120px); }
       .x-panel { background-color: var(--fill-primary-on); border: 1px solid var(--stroke-secondary); border-radius: var(--r-l); padding-inline: clamp(16px, 3vw, 32px); }
       .foot.x-panel { padding-block: 20px; }
       /* Hero: historical aerial photo, about 1960 */
@@ -80,6 +88,7 @@
     </style>
   </head>
   <body>
+    <div class="x-mountains" aria-hidden="true"></div>
     <div class="page" id="top">
       <header class="nav glass" data-auto></header>
       <main class="main">
@@ -446,6 +455,7 @@
         <img class="x-seal x-seal--foot" src="ncc_seal_web.png" alt="N.C.C seal" width="44" height="47" loading="lazy" />
         <p>© 2026 N.C.C — Nevada USA Organization Nonprofit, a Nevada nonprofit cooperative corporation · Dayton, Nevada.</p>
         <nav aria-label="Back to sections" data-auto></nav>
+        <p class="fineprint">Background: the Sierra Nevada above Carson Valley, Nevada, January 2009. Photo: Michael R. Rosen, U.S. Geological Survey (public domain).</p>
         <p class="fineprint">Built by <a class="link" href="https://www.nevada-usa.org" target="_blank" rel="noopener">www.nevada-usa.org</a></p>
       </footer>
     </div>
