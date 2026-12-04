@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>N.C.C — Nevada USA Organization Nonprofit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="site-hero.css" />
+    <style>
+      .x-purpose { display: flex; gap: 24px; align-items: flex-start; }
+      .x-seal { display: block; height: auto; object-fit: contain; background: #fff; border-radius: var(--r-s); padding: 4px; box-sizing: border-box; }
+      .x-seal--hero { width: 64px; margin-bottom: 12px; }
+      .x-seal--foot { width: 44px; }
+      .x-seal--lg { width: 160px; max-width: 100%; flex: none; padding: 8px; border: 1px solid var(--stroke-secondary); }
+      .x-sealrow { display: flex; gap: 32px; align-items: flex-start; }
+      @media (max-width: 680px) { .x-sealrow { flex-direction: column; gap: 20px; } }
+      .x-symbols { margin: 16px 0 0; max-width: 640px; }
+      .x-symbols > div { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--stroke-secondary); }
+      .x-symbols dt { font: var(--type-label); color: var(--text-primary); }
+      .x-symbols dt small { display: block; font: var(--type-small); color: var(--text-secondary); margin-top: 2px; }
+      .x-symbols dd { margin: 0; font: var(--type-body); color: var(--text-secondary); }
+      @media (max-width: 560px) { .x-symbols > div { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+      @media (max-width: 560px) { .x-purpose { flex-direction: column; } }
+      .x-facts { max-width: 720px; margin: 0; }
+      .x-facts > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--stroke-secondary); }
+      .x-facts dt { font: var(--type-label); color: var(--text-secondary); }
+      .x-facts dd { margin: 0; font: var(--type-body); overflow-wrap: anywhere; }
+      .x-facts dd small { display: block; color: var(--text-secondary); font: var(--type-small); margin-top: 2px; }
+      @media (max-width: 560px) { .x-facts > div { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+      .x-panel { background-color: var(--fill-primary-on); border: 1px solid var(--stroke-secondary); border-radius: var(--r-l); padding-inline: clamp(16px, 3vw, 32px); }
+      .foot.x-panel { padding-block: 20px; }
+      /* Hero: historical aerial photo, about 1960 */
+      .x-hero .hero__img { object-position: 50% 50%; }
+      .x-hero::after { background: linear-gradient(to top, rgb(0 0 0 / 0.88) 0%, rgb(0 0 0 / 0.6) 32%, transparent 60%), linear-gradient(to right, rgb(0 0 0 / 0.55) 0%, transparent 55%); }
+      @media (min-width: 900px) { .x-hero.hero:has(> .callout) { min-height: clamp(560px, 82vh, 760px); } }
+      @media (max-width: 899px) {
+        .x-hero::after { display: none; }
+        .x-hero .hero__img { position: relative; inset: auto; height: auto; aspect-ratio: 2106 / 1398; object-position: 50% 50%; }
+        .x-hero .hero__copy { position: relative; margin-top: -120px; padding-top: 72px; background: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 0.7) 70px, var(--hero-surface) 100%); }
+        .x-hero > .callout { margin-top: 0; }
+      }
+      @media (max-width: 599px) { .x-hero .hero__copy { margin-top: -88px; padding-top: 56px; } }
+      /* Comment form */
+      .x-form { display: grid; gap: 16px; max-width: 720px; }
+      .x-form__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+      @media (max-width: 760px) { .x-form__row { grid-template-columns: minmax(0, 1fr); } }
+      .x-field { display: grid; gap: 6px; }
+      .x-field label { font: var(--type-label); color: var(--text-primary); }
+      .x-field label small { font: var(--type-small); color: var(--text-secondary); margin-left: 4px; }
+      .x-field input, .x-field textarea { width: 100%; min-height: var(--tap); padding: 10px 14px; font: var(--type-body); color: var(--text-primary); background: var(--fill-primary-on); border: 1px solid var(--stroke-primary); border-radius: var(--r-s); box-sizing: border-box; }
+      .x-field textarea { min-height: 140px; resize: vertical; }
+      .x-field input::placeholder, .x-field textarea::placeholder { color: var(--text-secondary); }
+      .x-field input:focus-visible, .x-field textarea:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 1px; }
+      .x-field textarea[aria-invalid="true"] { border-color: var(--fill-system-red); }
+      .x-form__error { font: var(--type-small); color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
+      .x-form__error::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--fill-system-red); flex: none; }
+      .x-form__error[hidden], .x-form__status[hidden] { display: none; }
+      .x-form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+      .x-form button.btn { cursor: pointer; min-height: var(--tap); padding-inline: 16px; }
+      /* Anaconda site photos */
+      .x-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+      .x-gallery figure { margin: 0; }
+      .x-gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-m); background: var(--fill-tertiary); }
+      .x-gallery .x-gallery__map img { object-fit: contain; }
+      .x-gallery a { display: block; border-radius: var(--r-m); }
+      .x-gallery a:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+      .x-gallery figcaption { font-size: var(--size-caption); color: var(--text-secondary); padding: 10px 4px 0; }
+      .x-form__status { font: var(--type-body); color: var(--text-primary); padding: 12px 16px; border-radius: var(--r-s); background: var(--fill-tertiary); }
+      .x-doc { margin: 0; max-width: 700px; }
+      .x-doc a { display: block; border-radius: var(--r-s); }
+      .x-doc a:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+      .x-doc img { display: block; width: 100%; height: auto; aspect-ratio: 935 / 1210; border: 1px solid var(--stroke-primary); border-radius: 4px; box-shadow: var(--hark-shadow); }
+      .x-doc figcaption { font-size: var(--size-caption); color: var(--text-secondary); padding: 10px 4px 0; }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="nav glass" data-auto></header>
+      <main class="main">
+        <section class="hero x-hero">
+          <img class="hero__img" src="anaconda_1960_ndep.jpg" alt="Black-and-white aerial photo of the Anaconda Copper Mine processing area near Yerington, Nevada, about 1960" />
+          <div class="hero__copy">
+            <img class="x-seal x-seal--hero" src="ncc_seal_web.png" alt="N.C.C seal" width="64" height="68" />
+            <p class="hero__eyebrow">Clean Lands, All for Our Country.</p>
+            <h1>N.C.C</h1>
+            <p class="hero__sub">Nevada USA Organization Nonprofit · Dayton, Nevada</p>
+            <p class="hero__meta">Making Nevada's land and water safe, starting in Lyon County and the Mason Valley.</p>
+          </div>
+          <aside class="callout" aria-label="Get in touch">
+            <p class="callout__head">Get in touch</p>
+            <p class="callout__lead"><strong>Contact Director Jamie Lee Arnold.</strong> jamie@nevada-usa.org · (650) 470-9772</p>
+            <div class="links">
+              <a class="btn" href="mailto:jamie@nevada-usa.org">Email Jamie</a>
+              <a class="btn" href="tel:+16504709772">Call</a>
+            </div>
+          </aside>
+          <p class="hero__credit">Anaconda Copper Mine processing area, about 1960. Photo: Nevada Division of Environmental Protection (public record).</p>
+        </section>
+
+        <section class="section x-panel" id="purpose" data-nav="Purpose">
+          <div class="head">
+            <p class="head__eyebrow">Our purpose</p>
+            <h2>Safe land and clean water protect Nevada families.</h2>
+          </div>
+          <div class="x-purpose">
+            <div class="prose">
+              <p>N.C.C protects the health of Nevada families by working toward safe land and clean water.</p>
+              <p>
+                <span class="pill">Land cleanup</span>
+                <span class="pill">Abandoned-mine awareness</span>
+                <span class="pill">Water and soil protection</span>
+                <span class="pill">Community education</span>
+              </p>
+              <p>Our initial focus area is <strong>Lyon County</strong>, including Yerington, Mason and Wabuska in the Mason Valley.</p>
+              <p class="fineprint"><strong>Official site information:</strong> <a class="link" href="https://ndep.nv.gov/land/abandoned-mine-lands/anaconda-home" target="_blank" rel="noopener">NDEP's public Anaconda page</a>. NDEP public meeting: Wednesday, December 9, 2026, 6–8 pm, James Sanford Community Center, 14 East Goldfield Avenue, Yerington.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section x-panel" id="site" data-nav="Site">
+          <div class="head">
+            <h2>The Anaconda Site</h2>
+          </div>
+          <div class="x-gallery">
+            <figure>
+              <img src="ndep_home.jpg" alt="Aerial view of the Anaconda Copper Mine Site, the pit lake, and Yerington beyond" loading="lazy" />
+              <figcaption>Aerial view of the Anaconda Copper Mine Site, the pit lake, and Yerington beyond. Photo: Nevada Division of Environmental Protection.</figcaption>
+            </figure>
+            <figure>
+              <img src="dcnr_pit_east.jpg" alt="The Yerington pit lake looking east toward Mason Valley" loading="lazy" />
+              <figcaption>Looking east across the Yerington pit lake toward Mason Valley. Photo: Nevada Department of Conservation and Natural Resources.</figcaption>
+            </figure>
+            <figure class="x-gallery__map">
+              <a href="ndep_ou_map.png" target="_blank" rel="noopener" aria-label="Open the Operable Units map full size">
+                <img src="ndep_ou_map.png" alt="NDEP map of the Anaconda site divided into Operable Units" loading="lazy" />
+              </a>
+              <figcaption>Site areas (Operable Units) NDEP uses to organize the cleanup. Map: Nevada Division of Environmental Protection. Tap the map to open it full size.</figcaption>
+            </figure>
+          </div>
+          <p class="fineprint">All photos are public records shared by the State of Nevada. More documents: <a class="link" href="https://ndep.nv.gov/land/abandoned-mine-lands/anaconda-home" target="_blank" rel="noopener">NDEP Anaconda page</a></p>
+        </section>
+
+        <section class="section x-panel" id="well-testing" data-nav="Well Testing">
+          <div class="head">
+            <p class="head__eyebrow">Free and voluntary</p>
+            <h2>Private Well Water Testing in Yerington</h2>
+          </div>
+          <div class="prose">
+            <p>N.C.C is starting a free, voluntary survey of homes north of the former Anaconda Copper Mine site in Yerington. We want to learn where each household's drinking and cooking water comes from, and offer well water testing to residents who want it.</p>
+          </div>
+          <div class="pair">
+            <div>
+              <h3>Who we're reaching</h3>
+              <ul class="checklist">
+                <li><span class="checklist__item">Homes with a private well</span></li>
+                <li><span class="checklist__item">Homes not sure if they're on City of Yerington water</span></li>
+                <li><span class="checklist__item">Property owners and renters</span></li>
+              </ul>
+            </div>
+            <div class="cards">
+              <div>
+                <h3>What we'll ask</h3>
+                <ul>
+                  <li>Where your drinking and cooking water comes from</li>
+                  <li>Whether you're connected to City of Yerington water</li>
+                  <li>Whether you have a private well, and how it's used</li>
+                  <li>Whether your deed limits well water to outdoor use</li>
+                  <li>Whether your well was sampled in 2017 to 2019</li>
+                  <li>Whether you were offered a city water connection</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <h3>How it works</h3>
+          <div class="steps">
+            <article class="step">
+              <div class="step__intro"><p class="step__num">01</p></div>
+              <div><h3>We reach out</h3><p>An N.C.C volunteer visits or calls and explains the survey.</p></div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">02</p></div>
+              <div><h3>You give consent</h3><p>You read and sign the consent form, and choose what may be shared.</p></div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">03</p></div>
+              <div><h3>A few questions</h3><p>You answer a few short questions about your water.</p></div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">04</p></div>
+              <div><h3>Water sample</h3><p>If you agree, we collect a water sample at a time that works for you.</p></div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">05</p></div>
+              <div><h3>Results to you first</h3><p>You see your results before anyone else.</p></div>
+            </article>
+          </div>
+          <div class="pair">
+            <aside class="callout" aria-label="Your privacy">
+              <p class="callout__head">Your privacy</p>
+              <p class="callout__lead"><strong>Nothing is posted without your written permission.</strong> Results shared on this page will never show your name or address.</p>
+            </aside>
+            <div class="cards">
+              <div>
+                <h3>Survey results</h3>
+                <p><span class="chip">Not started</span></p>
+                <p>Survey results will be posted here, with residents' permission, after interviews begin in December 2026.</p>
+              </div>
+            </div>
+          </div>
+          <aside class="callout" aria-label="Want your water checked?">
+            <p class="callout__head">Want your water checked?</p>
+            <p class="callout__lead"><strong>Email or call N.C.C.</strong> <a class="link" href="mailto:jamie@nevada-usa.org">jamie@nevada-usa.org</a> · <a class="link" href="tel:+16504709772">(650) 470-9772</a></p>
+            <div class="links">
+              <a class="btn" href="mailto:jamie@nevada-usa.org">Email</a>
+              <a class="btn" href="tel:+16504709772">Call</a>
+            </div>
+          </aside>
+          <p class="fineprint">N.C.C is an independent nonprofit, not a government agency, regulator, or certified laboratory. Results are for general information only.</p>
+        </section>
+
+        <section class="section x-panel" id="board" data-nav="Board">
+          <div class="head">
+            <p class="head__eyebrow">Board and officers</p>
+            <h2>Four directors lead N.C.C.</h2>
+          </div>
+          <div class="cards">
+            <div><h3>Jamie Lee Arnold</h3><p>Director and President; Policy Prognosticator</p></div>
+            <div><h3>Scott Brower</h3><p>Treasurer and Director</p></div>
+            <div><h3>Shaina Willard</h3><p>Secretary and Director</p></div>
+            <div><h3>Sam Mendoza</h3><p>Engineering Manager and Director</p></div>
+          </div>
+        </section>
+
+        <section class="section x-panel" id="values" data-nav="Values">
+          <div class="head">
+            <p class="head__eyebrow">Our values</p>
+            <h2>What we stand on.</h2>
+          </div>
+          <div class="cards">
+            <div><p class="quote">Safe lands save the people.</p></div>
+            <div><p class="quote">Everyone is important.</p></div>
+          </div>
+        </section>
+
+        <section class="section x-panel" id="seal" data-nav="Seal">
+          <div class="head">
+            <h2>Our Seal</h2>
+          </div>
+          <div class="x-sealrow">
+            <img class="x-seal x-seal--lg" src="ncc_seal_web.png" alt="The N.C.C seal: a bald eagle with spread wings holding an olive branch and a wrench, a striped shield, mountains, a Clean Lands ribbon and an arc of stars" width="160" height="170" loading="lazy" />
+            <div>
+              <div class="prose">
+                <p>The N.C.C seal was drawn by our Director, Jamie Lee Arnold. Its layout is inspired by the Great Seal of the United States (adopted 1782), reworked around our mission of clean land and clean water. It is N.C.C's own emblem, not a government seal.</p>
+                <p>Why our seal has no color: we honor what those colors stand for, but N.C.C is an independent nonprofit, not affiliated with the federal or state government. Keeping the seal uncolored makes that clear, so no one mistakes it for an official government seal.</p>
+              </div>
+              <dl class="x-symbols">
+                <div><dt>Bald eagle, wings spread</dt><dd>Service to our country, standing on our own strength.</dd></div>
+                <div><dt>Striped shield</dt><dd>Many communities joined as one. On the Great Seal of the United States, its colors carry meaning: white for purity, red for courage, and blue for vigilance, perseverance and justice.</dd></div>
+                <div><dt>Crossed-out canister on the shield</dt><dd>No hazardous waste. We work to clear danger and contamination from the land.</dd></div>
+                <div><dt>Wrench <small>where the Great Seal holds arrows</small></dt><dd>We fix things. Hands-on work, not conflict.</dd></div>
+                <div><dt>Olive branch</dt><dd>Peace, and our commitment to working together.</dd></div>
+                <div><dt>Mountains and horizon</dt><dd>Nevada's land, the ground we protect.</dd></div>
+                <div><dt>"Clean Lands" ribbon</dt><dd>Our mission in two words.</dd></div>
+                <div><dt>Arc of stars</dt><dd>A new organization taking its place to serve.</dd></div>
+                <div><dt>"All For Our Country"</dt><dd>Why we do this work.</dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <section class="section x-panel" id="promise" data-nav="Promise">
+          <div class="head">
+            <h2>Our Promise</h2>
+          </div>
+          <div class="prose">
+            <p>N.C.C, a Nevada USA nonprofit organization, promises to:</p>
+            <ul>
+              <li>Share only accurate, verified information about water quality, land cleanup, and abandoned mines</li>
+              <li>Correct any mistake openly and quickly</li>
+              <li>Handle every dollar we receive carefully, with clear records our Board reviews</li>
+              <li>Protect the private information of the people and families we work with</li>
+            </ul>
+            <p>Clean water is worth getting right.</p>
+            <p>Jamie Lee Arnold<br />Director, N.C.C</p>
+          </div>
+        </section>
+
+        <section class="section x-panel" id="minutes" data-nav="Minutes">
+          <div class="head">
+            <p class="head__eyebrow">Meeting Minutes</p>
+            <h2>EPA Region 9 Brownfields Guidance Meeting</h2>
+          </div>
+            <dl class="x-facts">
+              <div>
+                <dt>Date</dt>
+                <dd>Monday, November 16, 2026, 12:30 PM Pacific <small>Microsoft Teams</small></dd>
+              </div>
+              <div>
+                <dt>Organizer</dt>
+                <dd>Jennifer Tung, Brownfields Coordinator, EPA Region 9</dd>
+              </div>
+              <div>
+                <dt>Participants</dt>
+                <dd>EPA Region 9 Brownfields staff; Center for Creative Land Recycling (CCLR); Scott Brower, N.C.C Treasurer; Jamie Lee Arnold, N.C.C Director</dd>
+              </div>
+              <div>
+                <dt>Recorded by</dt>
+                <dd>Jamie Lee Arnold, Director, N.C.C</dd>
+              </div>
+            </dl>
+          <div class="cards">
+            <div>
+              <h3>Purpose</h3>
+              <ul>
+                <li>Seek EPA guidance on N.C.C's planned FY2027 Brownfields Community-wide Assessment application for Yerington, Mason and Wabuska (Mason Valley, Lyon County): up to $500,000, due January 21, 2027.</li>
+                <li>Learn why FY2026 Nevada applications were not selected, and what reviewers look for.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Background presented by N.C.C</h3>
+              <ul>
+                <li>Focus is the properties around the Anaconda Copper Mine, not the mine itself, which is being addressed separately under NDEP.</li>
+                <li>Candidate sites: the former Crescent Garage on Main Street (documented gasoline release, NDEP case C-000022), the historic Thompson Smelter area, and Walker River Irrigation District parcels in Wabuska.</li>
+              </ul>
+            </div>
+          </div>
+          <ol class="timeline">
+            <li>
+              <p class="timeline__when">~Dec 3, 2026</p>
+              <div class="timeline__what">CCLR webinar (expected).</div>
+            </li>
+            <li>
+              <p class="timeline__when">Dec 9, 2026</p>
+              <div class="timeline__what">NDEP Anaconda public meeting, 6 to 8 PM, Yerington.</div>
+            </li>
+            <li>
+              <p class="timeline__when">Jan 21, 2027</p>
+              <div class="timeline__what">FY2027 application due.</div>
+              <p><span class="chip">Due Jan 21</span></p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="section x-panel" id="comments" data-nav="Comments">
+          <div class="head">
+            <p class="head__eyebrow">Public comment</p>
+            <h2>Share Your Comments</h2>
+            <p class="head__sub">We want to hear from Lyon County residents. Share a question, a concern, or an idea about land and water in your community. Your note goes straight to N.C.C's Director, Jamie Lee Arnold.</p>
+          </div>
+          <form class="x-form" id="comment-form" novalidate>
+            <div class="x-form__row">
+              <div class="x-field">
+                <label for="c-name">Name <small>Optional</small></label>
+                <input id="c-name" name="name" type="text" autocomplete="name" />
+              </div>
+              <div class="x-field">
+                <label for="c-town">Town <small>Optional</small></label>
+                <input id="c-town" name="town" type="text" placeholder="e.g. Yerington, Mason, Dayton" autocomplete="address-level2" />
+              </div>
+              <div class="x-field">
+                <label for="c-email">Email <small>Optional, if you'd like a reply</small></label>
+                <input id="c-email" name="email" type="email" autocomplete="email" />
+              </div>
+            </div>
+            <div class="x-field">
+              <label for="c-comment">Comment <small>Required</small></label>
+              <textarea id="c-comment" name="comment" rows="6" required aria-describedby="c-error"></textarea>
+              <p class="x-form__error" id="c-error" role="alert" hidden>Please write a comment first.</p>
+            </div>
+            <div class="x-form__actions">
+              <button class="btn" type="submit">Send Comment</button>
+            </div>
+            <p class="x-form__status" id="c-status" role="status" hidden>Your email app should open with your comment ready. Just press send.</p>
+          </form>
+          <p class="fineprint">Prefer email? Write to <a class="link" href="mailto:jamie@nevada-usa.org">jamie@nevada-usa.org</a>.</p>
+        </section>
+
+        <section class="section x-panel" id="independence" data-nav="Independence">
+          <div class="head">
+            <h2>Independence Statement</h2>
+          </div>
+          <div class="prose">
+            <p>N.C.C (NV USA Organization Nonprofit) is a completely independent organization. N.C.C is not part of, not under, not affiliated with, and not endorsed by the Nevada Division of Environmental Protection (NDEP). N.C.C receives nothing from NDEP except information that is available to the public. N.C.C does not speak for NDEP, the U.S. Environmental Protection Agency, the Bureau of Land Management, nor any county or municipality in the state of Nevada.</p>
+          </div>
+        </section>
+
+        <section class="section x-panel" id="contact" data-nav="Contact">
+          <div class="head">
+            <p class="head__eyebrow">Contact</p>
+            <h2>Reach Director Jamie Lee Arnold.</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>Address</h3>
+              <p>N.C.C<br />Dayton, NV 89403</p>
+            </div>
+            <div>
+              <h3>Email</h3>
+              <p><a class="link" href="mailto:jamie@nevada-usa.org">jamie@nevada-usa.org</a></p>
+            </div>
+            <div>
+              <h3>Phone</h3>
+              <p><a class="link" href="tel:+16504709772">(650) 470-9772</a></p>
+            </div>
+          </div>
+          <div class="links">
+            <a class="btn" href="mailto:jamie@nevada-usa.org">Email Jamie</a>
+            <a class="btn" href="tel:+16504709772">Call</a>
+          </div>
+        </section>
+
+        <section class="section x-panel" id="filing" data-nav="Filing">
+          <div class="head">
+            <h2>Nevada Secretary of State Filing</h2>
+          </div>
+          <div class="prose">
+            <p>N.C.C's Certificate of Amendment and Amended and Restated Articles were filed with the Nevada Secretary of State on November 12, 2026 (Filing Number F202612011869, Nevada Business ID NV20243226217).</p>
+          </div>
+          <figure class="x-doc">
+            <a href="cert-02.png" target="_blank" rel="noopener" aria-label="Open the Certificate of Amendment full size">
+              <img src="cert-02.png" alt="Scan of page 1 of N.C.C's Certificate of Amendment, stamped by the Nevada Secretary of State, filing F202612011869" width="935" height="1210" />
+            </a>
+            <figcaption>Certificate of Amendment, page 1, as filed with the Nevada Secretary of State.</figcaption>
+          </figure>
+        </section>
+
+        <section class="section x-panel" id="notices" data-nav="Notices">
+          <div class="head">
+            <h2>Public Notice Board</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>Our Purpose and Commitment</h3>
+              <p>Our state-filed purpose is to cooperate with federal, state, tribal and local governments, and we plan to complete all objectives.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="foot x-panel">
+        <img class="x-seal x-seal--foot" src="ncc_seal_web.png" alt="N.C.C seal" width="44" height="47" loading="lazy" />
+        <p>© 2026 N.C.C — Nevada USA Organization Nonprofit, a Nevada nonprofit cooperative corporation · Dayton, Nevada.</p>
+        <nav aria-label="Back to sections" data-auto></nav>
+        <p class="fineprint">Built by <a class="link" href="https://www.nevada-usa.org" target="_blank" rel="noopener">www.nevada-usa.org</a></p>
+      </footer>
+    </div>
+    <script src="site.js"></script>
+    <script>
+      (function () {
+        var form = document.getElementById("comment-form");
+        var comment = document.getElementById("c-comment");
+        var error = document.getElementById("c-error");
+        var status = document.getElementById("c-status");
+        function val(id) { return document.getElementById(id).value.trim(); }
+        comment.addEventListener("input", function () {
+          if (comment.value.trim()) { error.hidden = true; comment.removeAttribute("aria-invalid"); }
+        });
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var text = val("c-comment");
+          if (!text) {
+            error.hidden = false;
+            status.hidden = true;
+            comment.setAttribute("aria-invalid", "true");
+            comment.focus();
+            return;
+          }
+          var body =
+            "Name: " + (val("c-name") || "(not given)") + "\n" +
+            "Town: " + (val("c-town") || "(not given)") + "\n" +
+            "Email: " + (val("c-email") || "(not given)") + "\n\n" +
+            "Comment:\n" + text;
+          var url = "mailto:jamie@nevada-usa.org?subject=" +
+            encodeURIComponent("Public Comment – N.C.C Website") +
+            "&body=" + encodeURIComponent(body);
+          var opened = false;
+          try { window.top.location.href = url; opened = true; } catch (err) {}
+          if (!opened) {
+            try { opened = !!window.open(url, "_blank"); } catch (err) {}
+          }
+          if (!opened) { window.location.href = url; }
+          status.hidden = false;
+        });
+      })();
+    </script>
+  </body>
+</html>
